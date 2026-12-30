@@ -44,8 +44,8 @@
             --line: #d9d9d9;
             --panel: #ffffff;
             --sky: #a9cdea;
-            --grass: #5f8f3e;
-            --grass-dark: #4c7731;
+            --grass: #977252;
+            --grass-dark: #654831;
             --cheese-rind: #d95d11;
             --cheese-face: #ff8c1a;
             --fence: #7a5a3a;
@@ -58,8 +58,8 @@
             --bark: #6b4a2f;
             --wood: #c9a574;
             --straw: #d8b55a;
-            --gorse: #34502a;
-            --gorse-light: #6f8f3c;
+            --gorse: #5a3f28;
+            --gorse-light: #b39668;
             --gorse-flower: #efc72c;
             --trail: #eef2f5;
             --result-bg: rgba(18, 34, 22, 0.90);
@@ -156,40 +156,46 @@
         }
 
         /* Result and help panels */
-        dialog.panel { width:min(360px,calc(100vw - 32px)); max-height:calc(100dvh - 32px); overflow:auto; padding:22px; border:0; border-radius:8px; background:#fff; color:#17201a; box-shadow:0 16px 48px rgba(0,0,0,.35); }
-        dialog.panel::backdrop { background:rgba(12,22,16,.55); }
+        dialog.panel { width:min(360px,calc(100vw - 32px)); max-height:calc(100dvh - 32px); overflow:auto; padding:22px; border:0; border-top:10px solid #7a5232; border-radius:8px; background:#f1e6d2; color:#3e2a19; box-shadow:0 16px 48px rgba(0,0,0,.35); }
+        dialog.panel::backdrop { background:rgba(40,24,12,.6); }
         .panel h2 { margin:0; font-size:18px; }
         .panel h3 { margin:16px 0 4px; font-size:14px; }
         .panel p { margin:0; font-size:14px; line-height:1.5; }
         .result-head { display:flex; justify-content:space-between; align-items:baseline; gap:12px; }
-        #result-badge.is-record { color:#1f6b3a; }
-        .result-label, #result-best { color:#5d665f; }
+        #result-badge.is-record { color:#9a4f1c; }
+        .result-label, #result-best { color:#735b43; }
         .panel .result-label { margin-top:18px; font-size:13px; }
         .panel .result-value { font-size:52px; font-weight:700; line-height:1.15; font-variant-numeric:tabular-nums; }
-        .unit { font-size:22px; font-weight:500; margin-left:4px; color:#5d665f; }
-        .stats { margin:16px 0; border-top:1px solid #dfe3e0; }
-        .stats div { display:flex; justify-content:space-between; gap:12px; padding:9px 0; border-bottom:1px solid #dfe3e0; font-size:14px; }
-        .stats dt { color:#5d665f; }
+        .unit { font-size:22px; font-weight:500; margin-left:4px; color:#735b43; }
+        .stats { margin:16px 0; border-top:1px solid #d6c2a0; }
+        .stats div { display:flex; justify-content:space-between; gap:12px; padding:9px 0; border-bottom:1px solid #d6c2a0; font-size:14px; }
+        .stats dt { color:#735b43; }
         .stats dd { margin:0; font-weight:600; font-variant-numeric:tabular-nums; }
-        .progress-head { display:flex; justify-content:space-between; gap:8px; font-size:12px; color:#5d665f; }
-        .track { height:4px; margin:6px 0 20px; background:#e6e9e7; }
-        #progress-fill { height:100%; width:0; background:#17201a; transition:width .5s; }
+        .progress-head { display:flex; justify-content:space-between; gap:8px; font-size:12px; color:#735b43; }
+        .track { height:4px; margin:6px 0 20px; background:#ddcbab; }
+        #progress-fill { height:100%; width:0; background:#3e2a19; transition:width .5s; }
         .btns { display:flex; flex-direction:column; gap:8px; }
-        .btns button, .top button { min-height:44px; padding:0 16px; border-radius:6px; border:1px solid #c3cac5; background:#fff; color:#17201a; font-family:inherit; font-size:14px; font-weight:600; cursor:pointer; }
-        .btns button[data-primary] { background:#17201a; border-color:#17201a; color:#fff; }
-        button:focus-visible { outline:2px solid #2f6fdf; outline-offset:2px; }
+        .btns button, .top button { min-height:44px; padding:0 16px; border-radius:6px; border:1px solid #b59b76; background:#f1e6d2; color:#3e2a19; font-family:inherit; font-size:14px; font-weight:600; cursor:pointer; }
+        .btns button[data-primary] { background:#3e2a19; border-color:#3e2a19; color:#f1e6d2; }
+        button:focus-visible { outline:2px solid #9a4f1c; outline-offset:2px; }
         #result-toast { min-height:18px; margin-top:8px; font-size:12px; text-align:center; }
         .top { position:absolute; top:calc(env(safe-area-inset-top,0px) + 12px); left:12px; right:12px; display:flex; justify-content:space-between; pointer-events:none; }
         .result-lang { justify-content:flex-end; margin-bottom:14px; }
+        .score-row { display:flex; align-items:center; gap:16px; }
+        #spin-wheel { width:58px; height:58px; flex:none; }
+        #spin-wheel.spin { animation:spin .55s linear infinite; }
+        @keyframes spin { to { transform:rotate(360deg); } }
+        @media (prefers-reduced-motion:reduce) { #spin-wheel.spin { animation:none; } }
+        .panel .credit { margin-top:16px; padding-top:12px; border-top:1px solid #d6c2a0; font-size:12px; text-align:center; color:#735b43; }
         details summary { min-height:44px; line-height:44px; font-weight:600; font-size:14px; cursor:pointer; }
-        .lang button { min-height:44px; min-width:48px; border:1px solid #c3cac5; background:#fff; color:#17201a; font-family:inherit; font-weight:600; cursor:pointer; }
+        .lang button { min-height:44px; min-width:48px; border:1px solid #b59b76; background:#f1e6d2; color:#3e2a19; font-family:inherit; font-weight:600; cursor:pointer; }
         .top button { pointer-events:auto; min-width:44px; padding:0 12px; }
         .lang { display:flex; }
         .lang button { border-radius:0; }
         .lang button:first-child { border-radius:6px 0 0 6px; }
         .lang button:last-child { border-radius:0 6px 6px 0; }
-        .lang button[aria-pressed="true"] { background:#17201a; color:#fff; border-color:#17201a; }
-        #hud { top:calc(env(safe-area-inset-top,0px) + 66px) !important; }
+        .lang button[aria-pressed="true"] { background:#3e2a19; color:#f1e6d2; border-color:#3e2a19; }
+        
     </style>
     <link rel="canonical" href="https://x282665.com/games/runaway-cheese/">
 </head>
@@ -202,10 +208,6 @@
         </div>
         <div class="top">
             <button id="help" type="button" aria-label="Nasıl oynanır?">?</button>
-            <div class="lang">
-                <button type="button" data-lang="tr">TR</button>
-                <button type="button" data-lang="en">ENG</button>
-            </div>
         </div>
         <dialog id="result" class="panel" data-best="high" data-best-key="runawayCheese.best" aria-labelledby="result-badge">
             <div class="lang result-lang">
@@ -214,7 +216,16 @@
             </div>
             <div class="result-head"><h2 id="result-badge"></h2><p id="result-best"></p></div>
             <p class="result-label" data-i18n="distance"></p>
-            <p class="result-value" id="dist" aria-live="polite"></p>
+            <div class="score-row">
+                <p class="result-value" id="dist"></p>
+                <svg id="spin-wheel" viewBox="0 0 64 64" aria-hidden="true">
+                    <circle cx="32" cy="32" r="25" fill="none" stroke="#25190f" stroke-width="10"/>
+                    <circle cx="32" cy="32" r="29" fill="none" stroke="#25190f" stroke-width="5" stroke-dasharray="4 3.59"/>
+                    <circle cx="32" cy="32" r="18" fill="#d9d4cc" stroke="#8b847a" stroke-width="3"/>
+                    <g stroke="#6f675d" stroke-width="5" stroke-linecap="round"><path d="M32 32V16" transform="rotate(0 32 32)"/><path d="M32 32V16" transform="rotate(72 32 32)"/><path d="M32 32V16" transform="rotate(144 32 32)"/><path d="M32 32V16" transform="rotate(216 32 32)"/><path d="M32 32V16" transform="rotate(288 32 32)"/></g>
+                    <circle cx="32" cy="32" r="5" fill="#3e2a19"/>
+                </svg>
+            </div>
             <dl class="stats">
                 <div><dt data-i18n="chasers"></dt><dd id="stat-chasers"></dd></div>
                 <div><dt data-i18n="speed"></dt><dd id="stat-speed"></dd></div>
@@ -228,12 +239,14 @@
             </div>
             <p id="result-toast" role="status"></p>
             <details>
-                <summary data-i18n="howTitle"></summary>
+                <summary data-i18n="about"></summary>
+                <h3 data-i18n="howTitle"></h3>
                 <p data-i18n="howText"></p>
                 <h3 data-i18n="ctlTitle"></h3>
                 <p data-i18n="ctlText"></p>
                 <h3 data-i18n="tipTitle"></h3>
                 <p data-i18n="tipText"></p>
+                <p class="credit">COPYRIGHT © 2027 HAKAN KORKMAZ · v1.0</p>
             </details>
         </dialog>
         <dialog id="howto" class="panel">
@@ -353,7 +366,7 @@
             const ROCK_VARIANTS = 5;          // Rock mesh variants
             const BUSH_VARIANTS = 3;          // Bush mesh variants
             const BUSH_SPIKES = 340;          // Spiky branches per bush
-            const BUSH_FLOWERS = 60;          // Yellow flowers per bush
+            const BUSH_FLOWERS = 0;            // Dry bush has no flowers
             const OB_BOUNCE = 0.35;           // Cheese bounce factor off obstacles
             const OB_LOSS = 0.8;              // Cheese speed retained after obstacle hit
             const BUSH_DRAG = 6;              // Bush drag on cheese (m/s^2)
@@ -437,7 +450,7 @@
             scene.background = new THREE.Color(css('--sky'));
             scene.fog = new THREE.Fog(new THREE.Color(css('--sky')), FOG_NEAR, FOG_FAR);   // Fog applies after encoding, so use raw CSS color
             const camera = new THREE.PerspectiveCamera(60, 1, 0.1, 200);
-            scene.add(new THREE.HemisphereLight(lin('#d6e8ff'), lin('#55703a'), 0.75));
+            scene.add(new THREE.HemisphereLight(lin('#d6e8ff'), lin('#7a5a3a'), 0.75));
             const sun = new THREE.DirectionalLight(lin('#fff3e0'), 1.5);
             sun.castShadow = true;
             sun.shadow.mapSize.set(2048, 2048);
@@ -482,7 +495,7 @@
                 const lum = new Float32Array(S * S);
                 for (let i = 0; i < S * S; i++) lum[i] = 0.55 * n1[i] + 0.45 * n2[i] + (rnd() - 0.5) * 0.25;
                 for (let k = 0; k < 9000; k++) {
-                    const x0 = Math.floor(rnd() * S), y0 = Math.floor(rnd() * S), len = 3 + Math.floor(rnd() * 9);
+                    const x0 = Math.floor(rnd() * S), y0 = Math.floor(rnd() * S), len = 1 + Math.floor(rnd() * 3);
                     const slant = (rnd() - 0.5) * 0.6, sh = (rnd() - 0.45) * 0.7;
                     for (let t = 0; t < len; t++) {
                         const x = (x0 + Math.round(t * slant) + S) % S, y = (y0 - t + S) % S;
@@ -627,57 +640,64 @@
             }
             scene.add(cheeseGroup);
 
-            // ---------- Cheese trail ----------
-            // Record recent positions and render a tapering ribbon
+            // ---------- Tyre tracks ----------
+            const TRACK_N = 160, TRACK_STEP = 0.25;
             const trail = [];
             let trailK = 0;
-            const trailGeo = new THREE.BufferGeometry();
-            trailGeo.setAttribute('position', new THREE.BufferAttribute(new Float32Array(TRAIL_N * 2 * 3), 3));
-            trailGeo.setAttribute('alpha', new THREE.BufferAttribute(new Float32Array(TRAIL_N * 2), 1));
+            const trackGeo = new THREE.BufferGeometry();
+            trackGeo.setAttribute('position', new THREE.BufferAttribute(new Float32Array(TRACK_N * 12), 3));
+            trackGeo.setAttribute('uv', new THREE.BufferAttribute(new Float32Array(TRACK_N * 8), 2));
             {
                 const idx = [];
-                for (let i = 0; i < TRAIL_N - 1; i++) { const a = i * 2; idx.push(a, a + 1, a + 2, a + 1, a + 3, a + 2); }
-                trailGeo.setIndex(idx);
+                for (let i = 0; i < TRACK_N; i++) { const a = i * 4; idx.push(a, a + 1, a + 2, a + 1, a + 3, a + 2); }
+                trackGeo.setIndex(idx);
             }
-            const trailMesh = new THREE.Mesh(trailGeo, new THREE.ShaderMaterial({
-                uniforms: { color: { value: new THREE.Color(css('--trail')) } },
-                vertexShader: 'attribute float alpha; varying float vA; void main(){ vA = alpha; gl_Position = projectionMatrix * modelViewMatrix * vec4(position, 1.0); }',
-                fragmentShader: 'uniform vec3 color; varying float vA; void main(){ gl_FragColor = vec4(color, vA); }',
-                transparent: true, depthWrite: false, side: THREE.DoubleSide,
+            const treadTex = canvasTex(32, 32, d => {
+                for (let y = 0; y < 32; y++) for (let x = 0; x < 32; x++) {
+                    // Same layout as the tyre: tread block is 80% of the width and about half of each pitch
+                    const i = (y * 32 + x) * 4, block = x >= 3 && x < 29 && y < 15;
+                    const grain = ((x * 13 + y * 7) % 11) - 5;
+                    d[i] = (block ? 46 : 78) + grain; d[i + 1] = (block ? 28 : 52) + grain; d[i + 2] = (block ? 15 : 31) + grain;
+                    d[i + 3] = block ? 240 : x < 2 || x > 29 ? 90 : 165;
+                }
+            });
+            treadTex.wrapS = treadTex.wrapT = THREE.RepeatWrapping;
+            const trackMesh = new THREE.Mesh(trackGeo, new THREE.MeshBasicMaterial({
+                map: treadTex, transparent: true, depthWrite: false, side: THREE.DoubleSide,
+                polygonOffset: true, polygonOffsetFactor: -4, polygonOffsetUnits: -4,
             }));
-            trailMesh.frustumCulled = false;
-            scene.add(trailMesh);
+            trackMesh.frustumCulled = false;
+            scene.add(trackMesh);
+            let trackDist = 0;
             function recordTrail() {
                 if (cheese.held) return;
+                const down = cheese.y - CHEESE_R - ground(cheese.x, cheese.s) < 0.08;
                 const t = trail[0];
-                if (t && Math.hypot(cheese.s - t.s, cheese.x - t.x, cheese.y - t.y) < TRAIL_STEP) return;
-                trail.unshift({ s: cheese.s, x: cheese.x, y: cheese.y });
-                if (trail.length > TRAIL_N) trail.pop();
+                const len = t ? Math.hypot(cheese.s - t.s, cheese.x - t.x) : 0;
+                if (t && len < TRACK_STEP && down === t.down) return;
+                trackDist += len;
+                trail.unshift({ s: cheese.s, x: cheese.x, down, d: trackDist });
+                if (trail.length > TRACK_N) trail.pop();
             }
-            const _tp = Array.from({ length: TRAIL_N }, () => new THREE.Vector3());
-            const _tt = new THREE.Vector3(), _ts = new THREE.Vector3();
-            function drawTrail(dt) {
-                const want = cheese.held ? 0 : clamp((cheese.v - TRAIL_SPEED) / TRAIL_FADE, 0, 1);
-                trailK += (want - trailK) * Math.min(1, dt * 6);
-                const n = trail.length;
-                trailMesh.visible = trailK > 0.01 && n > 1;
-                if (!trailMesh.visible) return;
-                // Head matches current cheese center
-                rel(_tp[0], cheese.s, cheese.x, cheese.y);
-                for (let i = 1; i < TRAIL_N; i++) { const p = trail[Math.min(i, n - 1)]; rel(_tp[i], p.s, p.x, p.y); }
-                const pos = trailGeo.attributes.position.array, al = trailGeo.attributes.alpha.array;
-                for (let i = 0; i < TRAIL_N; i++) {
-                    _tt.subVectors(_tp[Math.max(i - 1, 0)], _tp[Math.min(i + 1, TRAIL_N - 1)]);
-                    _ts.crossVectors(_tt, UP);    // Horizontal perpendicular vector matching wheel axis
-                    const u = i / (TRAIL_N - 1);
-                    if (_ts.lengthSq() > 1e-10) _ts.normalize().multiplyScalar(CHEESE_W / 2 * (1 - TRAIL_TAPER * u));
-                    else _ts.set(0, 0, 0);
-                    pos[i * 6] = _tp[i].x + _ts.x; pos[i * 6 + 1] = _tp[i].y + _ts.y; pos[i * 6 + 2] = _tp[i].z + _ts.z;
-                    pos[i * 6 + 3] = _tp[i].x - _ts.x; pos[i * 6 + 4] = _tp[i].y - _ts.y; pos[i * 6 + 5] = _tp[i].z - _ts.z;
-                    al[i * 2] = al[i * 2 + 1] = i < n ? trailK * TRAIL_ALPHA * Math.pow(1 - u, 1.5) : 0;
+            const _tv = new THREE.Vector3();
+            function drawTrail() {
+                const p = trackGeo.attributes.position.array, uv = trackGeo.attributes.uv.array;
+                let n = 0;
+                for (let i = 0; i < trail.length - 1; i++) {
+                    const a = trail[i], b = trail[i + 1];
+                    if (!a.down || !b.down) continue;   // No marks while airborne
+                    const dx = a.x - b.x, ds = a.s - b.s, L = Math.hypot(dx, ds) || 1;
+                    const ox = ds / L * CHEESE_W / 2, os = -dx / L * CHEESE_W / 2;
+                    [[a, -1], [a, 1], [b, -1], [b, 1]].forEach(([q, side], k) => {
+                        const x = q.x + side * ox, z = q.s + side * os;
+                        rel(_tv, z, x, ground(x, z) + 0.025);
+                        p.set([_tv.x, _tv.y, _tv.z], n * 12 + k * 3);
+                        uv.set([side < 0 ? 0 : 1, q.d * 24 / (TAU * CHEESE_R)], n * 8 + k * 2);
+                    });
+                    n++;
                 }
-                trailGeo.attributes.position.needsUpdate = true;
-                trailGeo.attributes.alpha.needsUpdate = true;
+                trackGeo.setDrawRange(0, n * 6);
+                trackGeo.attributes.position.needsUpdate = trackGeo.attributes.uv.needsUpdate = true;
             }
 
             // ---------- Obstacles ----------
@@ -808,7 +828,7 @@
                 const mp = mound.attributes.position;
                 for (let i = 0; i < mp.count; i++) {
                     const v = surf(mp.getX(i), mp.getY(i), mp.getZ(i));
-                    mp.setXYZ(i, v.x * 0.8, v.y * 0.8, v.z * 0.8);
+                    mp.setXYZ(i, v.x * 0.35, v.y * 0.35, v.z * 0.35);
                 }
                 mound.computeVertexNormals();
                 parts.push({ g: mound, c: (x, y) => leaf.clone().multiplyScalar(0.45 + 0.5 * y / SQUASH) });
@@ -821,11 +841,11 @@
                 };
                 for (let i = 0; i < BUSH_SPIKES; i++) {
                     const [dx, dy, dz] = randDir();
-                    const p = surf(dx, dy, dz).multiplyScalar(0.85);
+                    const p = surf(dx, dy, dz).multiplyScalar(0.3);
                     dir.set(dx + (rnd() - 0.5) * 0.6, dy * 1.3 + 0.2 + (rnd() - 0.5) * 0.4, dz + (rnd() - 0.5) * 0.6).normalize();
                     q.setFromUnitVectors(UP, dir);
-                    const len = 0.18 + rnd() * 0.22;
-                    sc.set(0.025 + rnd() * 0.015, len, 0.025 + rnd() * 0.015);
+                    const len = 0.5 + rnd() * 0.45;
+                    sc.set(0.012 + rnd() * 0.012, len, 0.012 + rnd() * 0.012);
                     m.compose(p, q, sc);
                     const shade = 0.6 + 0.5 * dy;
                     parts.push({ g: cone.clone().applyMatrix4(m), c: leaf.clone().lerp(leafLight, rnd()).multiplyScalar(shade) });
@@ -1662,7 +1682,7 @@
             // ---------- Language ----------
             const TEXT = {
                 tr: {
-                    title: 'Kaçak Tekerlek', distance: 'Kaçtığınız mesafe', chasers: 'Takipçi', speed: 'En yüksek hız', time: 'Süre',
+                    title: 'Kaçak Tekerlek', about: 'Oyun hakkında', distance: 'Kaçtığınız mesafe', chasers: 'Takipçi', speed: 'En yüksek hız', time: 'Süre',
                     retry: 'Tekrar oyna', share: 'Skoru paylaş', caught: 'Yakalandınız', record: 'Yeni rekor', best: 'En iyi',
                     toBest: 'Rekorunuza doğru', milestone: 'Sonraki takipçi eşiği', copied: 'Skor panoya kopyalandı.', saved: 'Görsel kaydedildi.', failed: 'Şu anda paylaşılamıyor.',
                     shareMsg: d => `Tekerleğim ${d} m kaçtı!`, ok: 'Anladım',
@@ -1671,7 +1691,7 @@
                     tipTitle: 'İpuçları', tipText: 'Kayalara, kütüklere veya samana çarpmak tekerleğin sekmesine ve yavaşlamasına neden olur, ancak aynı zamanda takipçilerin tökezleyip düşmesine de yol açabilir. Çalılar hem tekerleği hem de takipçileri yavaşlatır. Tekerlek yüksekteyken yakalanamaz. Sadece ivme, takipçilerden kurtulmak için yeterli değildir, bu nedenle engellerden iyi yararlanın.'
                 },
                 en: {
-                    title: 'Runaway Wheel', distance: 'Distance escaped', chasers: 'Chasers', speed: 'Top speed', time: 'Run time',
+                    title: 'Runaway Wheel', about: 'About the game', distance: 'Distance escaped', chasers: 'Chasers', speed: 'Top speed', time: 'Run time',
                     retry: 'Play again', share: 'Share score', caught: 'Caught', record: 'New record', best: 'Best',
                     toBest: 'Progress to best', milestone: 'Next chaser milestone', copied: 'Score copied to clipboard.', saved: 'Snapshot saved.', failed: 'Could not share right now.',
                     shareMsg: d => `My wheel escaped ${d} m!`, ok: 'Got it',
@@ -1686,8 +1706,8 @@
             let lastResult = null;
             function renderResult() {
                 if (!lastResult) return;
-                const { d, best, prev, isNew } = lastResult;
-                $('dist').innerHTML = `${d}<span class="unit">m</span>`;
+                const { d, best, prev, isNew, shown } = lastResult;
+                $('dist').innerHTML = `${shown}<span class="unit">m</span>`;
                 $('result-badge').textContent = T(isNew ? 'record' : 'caught');
                 $('result-badge').classList.toggle('is-record', isNew);
                 $('result-best').textContent = `${T('best')}: ${best} m`;
@@ -1718,6 +1738,32 @@
             $('help').addEventListener('click', () => { $('help').blur(); openHelp(); });
             $('howto-close').addEventListener('click', () => $('howto').close());
 
+            // Counts quickly up to the last 5 metres, then ticks one by one, slowing to a stop
+            function countUp(res) {
+                const d = res.d, slowFrom = Math.max(d - 5, 0), FAST = slowFrom ? 1000 : 0;
+                const delays = [140, 200, 280, 390, 520];
+                const show = v => { res.shown = v; $('dist').firstChild.textContent = v; $('spin-wheel').classList.toggle('spin', v < d); };
+                show(0);
+                const tick = () => {
+                    if (lastResult !== res || !$('result').open || res.shown >= d) return;
+                    const left = d - res.shown;
+                    setTimeout(() => {
+                        if (lastResult !== res || !$('result').open) return;
+                        show(res.shown + 1);
+                        tick();
+                    }, delays[Math.max(delays.length - left, 0)]);
+                };
+                let t0 = null;
+                const fast = now => {
+                    if (lastResult !== res || !$('result').open) return;
+                    t0 ??= now;
+                    const k = FAST ? Math.min((now - t0) / FAST, 1) : 1;
+                    show(Math.round(slowFrom * (1 - (1 - k) * (1 - k))));
+                    if (k < 1) requestAnimationFrame(fast); else tick();
+                };
+                requestAnimationFrame(fast);
+            }
+
             // ---------- Best Score & Result UI ----------
             const BEST_KEY = $('result').dataset.bestKey || 'runawayCheese.best';
             let toastTimer = null;
@@ -1745,13 +1791,14 @@
                 const prev = readBest();
                 const isNew = d > prev;
                 if (isNew) writeBest(d);
-                lastResult = { d, prev, isNew, best: isNew ? d : prev };
+                lastResult = { d, prev, isNew, best: isNew ? d : prev, shown: 0 };
                 $('stat-chasers').textContent = String(activeN);
                 $('stat-speed').textContent = `${peakSpeed.toFixed(1)} m/s`;
                 $('stat-time').textContent = formatTime(runTime);
                 renderResult();
                 $('result-toast').textContent = '';
                 $('result').showModal();
+                countUp(lastResult);
             }
             $('retry').addEventListener('click', reset);
 
@@ -1769,15 +1816,15 @@
                 const sw = cv.width, sh = cv.height, side = Math.min(sw, sh);
                 g.drawImage(cv, (sw - side) / 2, (sh - side) / 2, side, side, 0, 0, 720, 720);
                 const grad = g.createLinearGradient(0, 500, 0, 720);
-                grad.addColorStop(0, 'rgba(18,34,22,0)');
-                grad.addColorStop(0.45, 'rgba(18,34,22,0.82)');
-                grad.addColorStop(1, 'rgba(18,34,22,0.95)');
+                grad.addColorStop(0, 'rgba(62,42,25,0)');
+                grad.addColorStop(0.45, 'rgba(62,42,25,0.82)');
+                grad.addColorStop(1, 'rgba(62,42,25,0.95)');
                 g.fillStyle = grad;
                 g.fillRect(0, 500, 720, 220);
                 g.fillStyle = '#ffffff';
                 g.fillRect(0, 712, 720, 8);
                 const ff = getComputedStyle(document.body).fontFamily;
-                g.fillStyle = '#d5ddd7';
+                g.fillStyle = '#e6d5b8';
                 g.font = `800 22px ${ff}`;
                 g.textAlign = 'center';
                 g.textBaseline = 'middle';
