@@ -156,46 +156,368 @@
         }
 
         /* Result and help panels */
-        dialog.panel { width:min(360px,calc(100vw - 32px)); max-height:calc(100dvh - 32px); overflow:auto; padding:22px; border:0; border-top:10px solid #7a5232; border-radius:8px; background:#f1e6d2; color:#3e2a19; box-shadow:0 16px 48px rgba(0,0,0,.35); }
-        dialog.panel::backdrop { background:rgba(40,24,12,.6); }
-        .panel h2 { margin:0; font-size:18px; }
-        .panel h3 { margin:16px 0 4px; font-size:14px; }
-        .panel p { margin:0; font-size:14px; line-height:1.5; }
-        .result-head { display:flex; justify-content:space-between; align-items:baseline; gap:12px; }
-        #result-badge.is-record { color:#9a4f1c; }
-        .result-label, #result-best { color:#735b43; }
-        .panel .result-label { margin-top:18px; font-size:13px; }
-        .panel .result-value { font-size:52px; font-weight:700; line-height:1.15; font-variant-numeric:tabular-nums; }
-        .unit { font-size:22px; font-weight:500; margin-left:4px; color:#735b43; }
-        .stats { margin:16px 0; border-top:1px solid #d6c2a0; }
-        .stats div { display:flex; justify-content:space-between; gap:12px; padding:9px 0; border-bottom:1px solid #d6c2a0; font-size:14px; }
-        .stats dt { color:#735b43; }
-        .stats dd { margin:0; font-weight:600; font-variant-numeric:tabular-nums; }
-        .progress-head { display:flex; justify-content:space-between; gap:8px; font-size:12px; color:#735b43; }
-        .track { height:4px; margin:6px 0 20px; background:#ddcbab; }
-        #progress-fill { height:100%; width:0; background:#3e2a19; transition:width .5s; }
-        .btns { display:flex; flex-direction:column; gap:8px; }
-        .btns button, .top button { min-height:44px; padding:0 16px; border-radius:6px; border:1px solid #b59b76; background:#f1e6d2; color:#3e2a19; font-family:inherit; font-size:14px; font-weight:600; cursor:pointer; }
-        .btns button[data-primary] { background:#3e2a19; border-color:#3e2a19; color:#f1e6d2; }
-        button:focus-visible { outline:2px solid #9a4f1c; outline-offset:2px; }
-        #result-toast { min-height:18px; margin-top:8px; font-size:12px; text-align:center; }
-        .top { position:absolute; top:calc(env(safe-area-inset-top,0px) + 12px); left:12px; right:12px; display:flex; justify-content:space-between; pointer-events:none; }
-        .result-lang { justify-content:flex-end; margin-bottom:14px; }
-        .score-row { display:flex; align-items:center; gap:16px; }
-        #spin-wheel { width:58px; height:58px; flex:none; }
-        #spin-wheel.spin { animation:spin .55s linear infinite; }
-        @keyframes spin { to { transform:rotate(360deg); } }
-        @media (prefers-reduced-motion:reduce) { #spin-wheel.spin { animation:none; } }
-        .panel .credit { margin-top:16px; padding-top:12px; border-top:1px solid #d6c2a0; font-size:12px; text-align:center; color:#735b43; }
-        details summary { min-height:44px; line-height:44px; font-weight:600; font-size:14px; cursor:pointer; }
-        .lang button { min-height:44px; min-width:48px; border:1px solid #b59b76; background:#f1e6d2; color:#3e2a19; font-family:inherit; font-weight:600; cursor:pointer; }
-        .top button { pointer-events:auto; min-width:44px; padding:0 12px; }
-        .lang { display:flex; }
-        .lang button { border-radius:0; }
-        .lang button:first-child { border-radius:6px 0 0 6px; }
-        .lang button:last-child { border-radius:0 6px 6px 0; }
-        .lang button[aria-pressed="true"] { background:#3e2a19; color:#f1e6d2; border-color:#3e2a19; }
-        
+        dialog.panel {
+            width: min(360px, calc(100vw - 32px));
+            max-height: calc(100dvh - 32px);
+            overflow: auto;
+            padding: 22px;
+            border: 0;
+            border-top: 10px solid #7a5232;
+            border-radius: 8px;
+            background: #f1e6d2;
+            color: #3e2a19;
+            box-shadow: 0 16px 48px rgba(0, 0, 0, .35);
+        }
+
+        dialog.panel::backdrop {
+            background: rgba(40, 24, 12, .6);
+        }
+
+        .panel h2 {
+            margin: 0;
+            font-size: 18px;
+        }
+
+        .panel h3 {
+            margin: 16px 0 4px;
+            font-size: 14px;
+        }
+
+        .panel p {
+            margin: 0;
+            font-size: 14px;
+            line-height: 1.5;
+        }
+
+        .result-head {
+            display: flex;
+            justify-content: space-between;
+            align-items: baseline;
+            gap: 12px;
+        }
+
+        #result-badge.is-record {
+            color: #9a4f1c;
+        }
+
+        .result-label,
+        #result-best {
+            color: #735b43;
+        }
+
+        .panel .result-label {
+            margin-top: 18px;
+            font-size: 13px;
+        }
+
+        .panel .result-value {
+            font-size: 52px;
+            font-weight: 700;
+            line-height: 1.15;
+            font-variant-numeric: tabular-nums;
+        }
+
+        .unit {
+            font-size: 22px;
+            font-weight: 500;
+            margin-left: 4px;
+            color: #735b43;
+        }
+
+        .stats {
+            margin: 16px 0;
+            border-top: 1px solid #d6c2a0;
+        }
+
+        .stats div {
+            display: flex;
+            justify-content: space-between;
+            gap: 12px;
+            padding: 9px 0;
+            border-bottom: 1px solid #d6c2a0;
+            font-size: 14px;
+        }
+
+        .stats dt {
+            color: #735b43;
+        }
+
+        .stats dd {
+            margin: 0;
+            font-weight: 600;
+            font-variant-numeric: tabular-nums;
+        }
+
+        .progress-head {
+            display: flex;
+            justify-content: space-between;
+            gap: 8px;
+            font-size: 12px;
+            color: #735b43;
+        }
+
+        .track {
+            height: 4px;
+            margin: 6px 0 20px;
+            background: #ddcbab;
+        }
+
+        #progress-fill {
+            height: 100%;
+            width: 0;
+            background: #3e2a19;
+            transition: width .5s;
+        }
+
+        .btns {
+            display: flex;
+            flex-direction: column;
+            gap: 8px;
+        }
+
+        .btns button,
+        .top button {
+            min-height: 44px;
+            padding: 0 16px;
+            border-radius: 6px;
+            border: 1px solid #b59b76;
+            background: #f1e6d2;
+            color: #3e2a19;
+            font-family: inherit;
+            font-size: 14px;
+            font-weight: 600;
+            cursor: pointer;
+        }
+
+        .btns button[data-primary] {
+            background: #3e2a19;
+            border-color: #3e2a19;
+            color: #f1e6d2;
+        }
+
+        button:focus-visible {
+            outline: 2px solid #9a4f1c;
+            outline-offset: 2px;
+        }
+
+        #result-toast {
+            min-height: 18px;
+            margin-top: 8px;
+            font-size: 12px;
+            text-align: center;
+        }
+
+        .top {
+            position: absolute;
+            top: calc(env(safe-area-inset-top, 0px) + 12px);
+            left: 12px;
+            right: 12px;
+            display: flex;
+            justify-content: space-between;
+            pointer-events: none;
+        }
+
+        .result-lang {
+            justify-content: flex-end;
+            margin-bottom: 14px;
+        }
+
+        .score-row {
+            display: flex;
+            align-items: center;
+            gap: 16px;
+        }
+
+        #spin-wheel {
+            width: 58px;
+            height: 58px;
+            flex: none;
+        }
+
+        #spin-wheel.spin {
+            animation: spin .55s linear infinite;
+        }
+
+        @keyframes spin {
+            to {
+                transform: rotate(360deg);
+            }
+        }
+
+        @media (prefers-reduced-motion:reduce) {
+            #spin-wheel.spin {
+                animation: none;
+            }
+        }
+
+        .panel .credit {
+            margin-top: 16px;
+            padding-top: 12px;
+            border-top: 1px solid #d6c2a0;
+            font-size: 12px;
+            text-align: center;
+            color: #735b43;
+        }
+
+        .stars {
+            align-self: flex-start;
+            padding: 10px 14px;
+            border-radius: 6px;
+            background: #f1e6d2;
+            color: #3e2a19;
+            font-weight: 700;
+            font-size: 14px;
+        }
+
+        #earned {
+            margin: -10px 0 16px;
+            font-weight: 700;
+            color: #9a4f1c;
+            text-align: center;
+        }
+
+        #shop h3 {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            margin: 16px 0 4px;
+        }
+
+        .item {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            padding: 6px 0;
+            border-bottom: 1px solid #d6c2a0;
+            font-size: 14px;
+        }
+
+        .item span {
+            flex: 1;
+        }
+
+        .item button {
+            min-height: 40px;
+            min-width: 96px;
+            border-radius: 6px;
+            border: 1px solid #b59b76;
+            background: #f1e6d2;
+            color: #3e2a19;
+            font-weight: 600;
+            cursor: pointer;
+        }
+
+        .item button:disabled {
+            opacity: .55;
+            cursor: default;
+        }
+
+        svg.ic {
+            width: 24px;
+            height: 24px;
+            flex: none;
+        }
+
+        .fire {
+            display: inline-block;
+            animation: burn .35s ease-in-out infinite alternate;
+        }
+
+        @keyframes burn {
+            to {
+                transform: scale(1.35) rotate(8deg);
+            }
+        }
+
+        #market-note {
+            min-height: 20px;
+            margin: 8px 0;
+            text-align: center;
+        }
+
+        #notice {
+            position: absolute;
+            top: calc(env(safe-area-inset-top, 0px) + 76px);
+            left: 50%;
+            transform: translateX(-50%);
+            white-space: nowrap;
+            padding: 10px 18px;
+            border-radius: 6px;
+            background: #f1e6d2;
+            color: #9a4f1c;
+            font-weight: 700;
+            pointer-events: none;
+            visibility: hidden;
+        }
+
+        #notice.pop {
+            visibility: visible;
+            animation: pop .4s ease-out;
+        }
+
+        .stars.pop {
+            animation: bump .5s ease-out;
+        }
+
+        @keyframes pop {
+            from {
+                opacity: 0;
+                margin-top: -10px;
+            }
+        }
+
+        @keyframes bump {
+            50% {
+                transform: scale(1.25);
+            }
+        }
+
+        details summary {
+            min-height: 44px;
+            line-height: 44px;
+            font-weight: 600;
+            font-size: 14px;
+            cursor: pointer;
+        }
+
+        .lang button {
+            min-height: 44px;
+            min-width: 48px;
+            border: 1px solid #b59b76;
+            background: #f1e6d2;
+            color: #3e2a19;
+            font-family: inherit;
+            font-weight: 600;
+            cursor: pointer;
+        }
+
+        .top button {
+            pointer-events: auto;
+            min-width: 44px;
+            padding: 0 12px;
+        }
+
+        .lang {
+            display: flex;
+        }
+
+        .lang button {
+            border-radius: 0;
+        }
+
+        .lang button:first-child {
+            border-radius: 6px 0 0 6px;
+        }
+
+        .lang button:last-child {
+            border-radius: 0 6px 6px 0;
+        }
+
+        .lang button[aria-pressed="true"] {
+            background: #3e2a19;
+            color: #f1e6d2;
+            border-color: #3e2a19;
+        }
     </style>
     <link rel="canonical" href="https://x282665.com/games/runaway-cheese/">
 </head>
@@ -208,34 +530,60 @@
         </div>
         <div class="top">
             <button id="help" type="button" aria-label="Nasıl oynanır?">?</button>
+            <span class="stars">★ <b data-stars></b></span>
         </div>
-        <dialog id="result" class="panel" data-best="high" data-best-key="runawayCheese.best" aria-labelledby="result-badge">
+        <dialog id="result" class="panel" data-best="high" data-best-key="runawayCheese.best"
+            aria-labelledby="result-badge">
             <div class="lang result-lang">
                 <button type="button" data-lang="tr">TR</button>
                 <button type="button" data-lang="en">ENG</button>
             </div>
-            <div class="result-head"><h2 id="result-badge"></h2><p id="result-best"></p></div>
+            <div class="result-head">
+                <h2 id="result-badge"></h2>
+                <p id="result-best"></p>
+            </div>
             <p class="result-label" data-i18n="distance"></p>
             <div class="score-row">
                 <p class="result-value" id="dist"></p>
                 <svg id="spin-wheel" viewBox="0 0 64 64" aria-hidden="true">
-                    <circle cx="32" cy="32" r="25" fill="none" stroke="#25190f" stroke-width="10"/>
-                    <circle cx="32" cy="32" r="29" fill="none" stroke="#25190f" stroke-width="5" stroke-dasharray="4 3.59"/>
-                    <circle cx="32" cy="32" r="18" fill="#d9d4cc" stroke="#8b847a" stroke-width="3"/>
-                    <g stroke="#6f675d" stroke-width="5" stroke-linecap="round"><path d="M32 32V16" transform="rotate(0 32 32)"/><path d="M32 32V16" transform="rotate(72 32 32)"/><path d="M32 32V16" transform="rotate(144 32 32)"/><path d="M32 32V16" transform="rotate(216 32 32)"/><path d="M32 32V16" transform="rotate(288 32 32)"/></g>
-                    <circle cx="32" cy="32" r="5" fill="#3e2a19"/>
+                    <circle cx="32" cy="32" r="25" fill="none" stroke="#25190f" stroke-width="10" />
+                    <circle cx="32" cy="32" r="29" fill="none" stroke="#25190f" stroke-width="5"
+                        stroke-dasharray="4 3.59" />
+                    <circle cx="32" cy="32" r="18" fill="#d9d4cc" stroke="#8b847a" stroke-width="3" />
+                    <g stroke="#6f675d" stroke-width="5" stroke-linecap="round">
+                        <path d="M32 32V16" transform="rotate(0 32 32)" />
+                        <path d="M32 32V16" transform="rotate(72 32 32)" />
+                        <path d="M32 32V16" transform="rotate(144 32 32)" />
+                        <path d="M32 32V16" transform="rotate(216 32 32)" />
+                        <path d="M32 32V16" transform="rotate(288 32 32)" />
+                    </g>
+                    <circle cx="32" cy="32" r="5" fill="#3e2a19" />
                 </svg>
             </div>
             <dl class="stats">
-                <div><dt data-i18n="chasers"></dt><dd id="stat-chasers"></dd></div>
-                <div><dt data-i18n="speed"></dt><dd id="stat-speed"></dd></div>
-                <div><dt data-i18n="time"></dt><dd id="stat-time"></dd></div>
+                <div>
+                    <dt data-i18n="chasers"></dt>
+                    <dd id="stat-chasers"></dd>
+                </div>
+                <div>
+                    <dt data-i18n="speed"></dt>
+                    <dd id="stat-speed"></dd>
+                </div>
+                <div>
+                    <dt data-i18n="time"></dt>
+                    <dd id="stat-time"></dd>
+                </div>
             </dl>
             <div class="progress-head"><span id="progress-label"></span><span id="progress-value"></span></div>
-            <div class="track"><div id="progress-fill"></div></div>
+            <div class="track">
+                <div id="progress-fill"></div>
+            </div>
+            <p id="earned"></p>
             <div class="btns">
                 <button id="retry" type="button" data-primary data-i18n="retry"></button>
                 <button id="share" type="button" data-i18n="share"></button>
+                <button id="market-open" type="button">🛒 <span data-i18n="market"></span> · ★ <span
+                        data-stars></span></button>
             </div>
             <p id="result-toast" role="status"></p>
             <details>
@@ -249,6 +597,15 @@
                 <p class="credit">COPYRIGHT © 2027 HAKAN KORKMAZ · v1.0</p>
             </details>
         </dialog>
+        <div id="notice" role="status"></div>
+        <dialog id="market" class="panel">
+            <div class="result-head">
+                <h2 data-i18n="market"></h2><span>★ <b data-stars></b></span>
+            </div>
+            <div id="shop"></div>
+            <p id="market-note" role="status"></p>
+            <div class="btns"><button id="market-close" type="button" data-primary data-i18n="ok"></button></div>
+        </dialog>
         <dialog id="howto" class="panel">
             <h2 data-i18n="howTitle"></h2>
             <p data-i18n="howText" style="margin-top:8px"></p>
@@ -256,7 +613,8 @@
             <p data-i18n="ctlText"></p>
             <h3 data-i18n="tipTitle"></h3>
             <p data-i18n="tipText"></p>
-            <div class="btns" style="margin-top:18px"><button id="howto-close" type="button" data-primary data-i18n="ok"></button></div>
+            <div class="btns" style="margin-top:18px"><button id="howto-close" type="button" data-primary
+                    data-i18n="ok"></button></div>
         </dialog>
     </div>
     <script src="three.min.js"></script>
@@ -366,7 +724,7 @@
             const ROCK_VARIANTS = 5;          // Rock mesh variants
             const BUSH_VARIANTS = 3;          // Bush mesh variants
             const BUSH_SPIKES = 340;          // Spiky branches per bush
-            const BUSH_FLOWERS = 0;            // Dry bush has no flowers
+            const BUSH_FLOWERS = (() => { try { return JSON.parse(localStorage.getItem('runawayWheel.save')).map === 'farm' ? 60 : 0; } catch { return 0; } })();  // Flowers only on the farm map
             const OB_BOUNCE = 0.35;           // Cheese bounce factor off obstacles
             const OB_LOSS = 0.8;              // Cheese speed retained after obstacle hit
             const BUSH_DRAG = 6;              // Bush drag on cheese (m/s^2)
@@ -430,7 +788,7 @@
             const stick = { x: 0, y: 0 };       // Joystick vector (x: right+, y: up+, -1..1)
             let activeN = 0;
             let shownDist = -1;
-            let maxDist = 0;
+            let maxDist = 0, paid = 0, noticeTimer = 0;   // paid: stars already given this run
             let runTime = 0;
             let peakSpeed = 0;
             const cheese = { s: 0, x: 0, y: 0, v: 0, vx: 0, vy: 0, rot: 0, tilt: 0, tiltV: 0, grounded: true, held: null, part: 0, hold: [0, 0, 0] };
@@ -447,10 +805,24 @@
             // Convert CSS sRGB color to linear space for lighting
             const lin = c => new THREE.Color(c).convertSRGBToLinear();
             const scene = new THREE.Scene();
+            // ---------- Market state ----------
+            const SKINS = { std: null, red: '#d0372b', blue: '#2a6fd6', green: '#2f9e55', gold: '#e0a82e' };
+            const BOOSTS = [[0, 0], [0.2, 200], [0.3, 300], [0.4, 400], [0.5, 500], [1.0, 750]];   // [speed bonus m/s, price]
+            const save = { stars: 0, map: 'dirt', skin: 'std', boost: 0, own: ['map:dirt', 'skin:std'] };
+            try { Object.assign(save, JSON.parse(localStorage.getItem('runawayWheel.save'))); } catch { }
+            const persist = () => { try { localStorage.setItem('runawayWheel.save', JSON.stringify(save)); } catch { } };
+            // TEST: one-time 50,000 star gift. Delete this line before publishing.
+            if (!save.testGift) { save.stars += 0; save.testGift = true; persist(); }
+            const MAP = save.map;
+            const MAP_COLORS = {
+                street: { sky: '#b9c6d3', grass: '#5c5f64', 'grass-dark': '#45484d', fence: '#2b3036' },
+                farm: { sky: '#8fc8f2', grass: '#5f8f3e', 'grass-dark': '#4c7731', gorse: '#34502a', 'gorse-light': '#6f8f3c' }
+            }[MAP] || {};
+            for (const k in MAP_COLORS) document.documentElement.style.setProperty('--' + k, MAP_COLORS[k]);
             scene.background = new THREE.Color(css('--sky'));
             scene.fog = new THREE.Fog(new THREE.Color(css('--sky')), FOG_NEAR, FOG_FAR);   // Fog applies after encoding, so use raw CSS color
             const camera = new THREE.PerspectiveCamera(60, 1, 0.1, 200);
-            scene.add(new THREE.HemisphereLight(lin('#d6e8ff'), lin('#7a5a3a'), 0.75));
+            scene.add(new THREE.HemisphereLight(lin('#d6e8ff'), lin({ street: '#55585c', farm: '#55703a' }[MAP] || '#7a5a3a'), 0.75));
             const sun = new THREE.DirectionalLight(lin('#fff3e0'), 1.5);
             sun.castShadow = true;
             sun.shadow.mapSize.set(2048, 2048);
@@ -495,7 +867,7 @@
                 const lum = new Float32Array(S * S);
                 for (let i = 0; i < S * S; i++) lum[i] = 0.55 * n1[i] + 0.45 * n2[i] + (rnd() - 0.5) * 0.25;
                 for (let k = 0; k < 9000; k++) {
-                    const x0 = Math.floor(rnd() * S), y0 = Math.floor(rnd() * S), len = 1 + Math.floor(rnd() * 3);
+                    const x0 = Math.floor(rnd() * S), y0 = Math.floor(rnd() * S), len = MAP === 'farm' ? 3 + Math.floor(rnd() * 9) : 1 + Math.floor(rnd() * 3);
                     const slant = (rnd() - 0.5) * 0.6, sh = (rnd() - 0.45) * 0.7;
                     for (let t = 0; t < len; t++) {
                         const x = (x0 + Math.round(t * slant) + S) % S, y = (y0 - t + S) % S;
@@ -579,13 +951,34 @@
             // ---------- Fence ----------
             const NPOST = Math.ceil(CHUNK_COUNT * CHUNK_LEN / POST_GAP) + 1;
             const fenceMat = new THREE.MeshStandardMaterial({ color: lin(css('--fence')), roughness: 0.9 });
-            const posts = new THREE.InstancedMesh(new THREE.BoxGeometry(0.1, 1.1, 0.1), fenceMat, NPOST * 2);
+            const posts = new THREE.InstancedMesh(new THREE.BoxGeometry(MAP === 'street' ? 0.07 : 0.1, 1.1, MAP === 'street' ? 0.07 : 0.1), fenceMat, NPOST * 2);
             const rails = new THREE.InstancedMesh(new THREE.BoxGeometry(0.05, 0.09, 1), fenceMat, NPOST * 4);
             for (const m of [posts, rails]) { m.frustumCulled = false; m.castShadow = m.receiveShadow = true; }
             scene.add(posts, rails);
             const dummy = new THREE.Object3D();
+            const BARS = 7;
+            let bars = null, lamps = null, heads = null;
+            if (MAP === 'street') {
+                fenceMat.metalness = 0.6; fenceMat.roughness = 0.4;
+                bars = new THREE.InstancedMesh(new THREE.CylinderGeometry(0.018, 0.018, 1, 6), fenceMat, NPOST * 2 * BARS);
+                lamps = new THREE.InstancedMesh(new THREE.CylinderGeometry(0.06, 0.09, 4, 8), fenceMat, NPOST * 2);
+                heads = new THREE.InstancedMesh(new THREE.BoxGeometry(0.5, 0.16, 0.3), new THREE.MeshBasicMaterial({ color: '#ffe9a8' }), NPOST * 2);
+                for (const m of [bars, lamps, heads]) { m.frustumCulled = false; scene.add(m); }
+            }
+            function updateStreet(n0) {
+                let bi = 0, li = 0;
+                const put = (mesh, i, s, x, y) => { rel(dummy.position, s, x, ground(x, s) + y); dummy.rotation.set(0, 0, 0); dummy.scale.set(1, 1, 1); dummy.updateMatrix(); mesh.setMatrixAt(i, dummy.matrix); };
+                for (let n = n0; n < n0 + NPOST; n++) for (const side of [-1, 1]) {
+                    const x = side * (HALF_W + 0.1);
+                    for (let j = 1; j <= BARS; j++) put(bars, bi++, (n + j / (BARS + 1)) * POST_GAP, x, 0.55);
+                    if (((n % 6) + 6) % 6 === 0) { put(lamps, li, n * POST_GAP, x + side * 0.6, 2); put(heads, li++, n * POST_GAP, x + side * 0.4, 4); }
+                }
+                lamps.count = heads.count = li;
+                for (const m of [bars, lamps, heads]) m.instanceMatrix.needsUpdate = true;
+            }
             function updateFence() {
                 const n0 = Math.floor((S0 - CHUNK_BEHIND) / POST_GAP);
+                if (bars) updateStreet(n0);
                 let pi = 0, ri = 0;
                 for (let n = n0; n < n0 + NPOST; n++) {
                     const s1 = n * POST_GAP, s2 = s1 + POST_GAP;
@@ -618,7 +1011,7 @@
             {
                 // Same outer radius and width as before, so physics is unchanged
                 const mat = (c, r, m) => new THREE.MeshStandardMaterial({ color: lin(c), roughness: r, metalness: m });
-                const rubber = mat('#1c1d1f', 0.9, 0), tread = mat('#2b2d30', 0.95, 0), metal = mat('#c9ced3', 0.35, 0.35), dark = mat('#4a4f55', 0.6, 0.2);
+                const rubber = mat('#1c1d1f', 0.9, 0), tread = mat(SKINS[save.skin] || '#2b2d30', 0.95, 0), metal = mat(SKINS[save.skin] || '#c9ced3', 0.35, 0.35), dark = mat('#4a4f55', 0.6, 0.2);
                 const add = (geo, m) => { const o = new THREE.Mesh(geo, m); o.castShadow = true; cheeseSpin.add(o); return o; };
                 const TUBE = CHEESE_W * 0.42, MAJOR = CHEESE_R - TUBE - 0.006;
                 add(new THREE.TorusGeometry(MAJOR, TUBE, 16, 48).rotateY(Math.PI / 2), rubber).scale.x = CHEESE_W / 2 / TUBE;
@@ -639,6 +1032,29 @@
                 add(axle(0.022, CHEESE_W * 1.02), dark);
             }
             scene.add(cheeseGroup);
+            const DRAG_NOW = DRAG * Math.pow(9.5 / (9.5 + BOOSTS[save.boost][0]), 2);
+            if (save.boost === 5) {   // Level 5: animated flames behind the wheel
+                const flames = [['#ff5a00', 0.11, 0.7], ['#ffb000', 0.07, 0.5], ['#ffee88', 0.04, 0.32]].map(([c, r, l]) => {
+                    const f = new THREE.Mesh(new THREE.ConeGeometry(r, l, 10).rotateX(Math.PI / 2).translate(0, 0, l / 2),
+                        new THREE.MeshBasicMaterial({ color: c, transparent: true, opacity: 0.85, depthWrite: false }));
+                    f.position.z = 0.22;
+                    cheeseGroup.add(f);
+                    return f;
+                });
+                (function flicker(t) { flames.forEach((f, i) => f.scale.z = 0.8 + 0.3 * Math.sin((t || 0) / 45 + i * 2)); requestAnimationFrame(flicker); })();
+            }
+
+            if (MAP === 'farm') {
+                scene.add(camera);
+                const sprite = (draw, x, y, w, h) => {
+                    const c = document.createElement('canvas'); c.width = 256; c.height = 128; draw(c.getContext('2d'));
+                    const sp = new THREE.Sprite(new THREE.SpriteMaterial({ map: new THREE.CanvasTexture(c), fog: false, transparent: true, depthWrite: false }));
+                    sp.position.set(x, y, -150); sp.scale.set(w, h, 1); camera.add(sp);
+                };
+                sprite(g => { const r = g.createRadialGradient(128, 64, 10, 128, 64, 62); r.addColorStop(0, '#fff6b0'); r.addColorStop(0.5, '#ffd83a'); r.addColorStop(1, 'rgba(255,216,58,0)'); g.fillStyle = r; g.fillRect(0, 0, 256, 128); }, 25, 58, 40, 20);
+                const cloud = g => { g.fillStyle = '#fff'; for (const [x, y, r] of [[70, 80, 30], [110, 62, 42], [155, 70, 36], [190, 84, 26]]) { g.beginPath(); g.arc(x, y, r, 0, 7); g.fill(); } };
+                sprite(cloud, -24, 66, 40, 20); sprite(cloud, 8, 47, 28, 14); sprite(cloud, -70, 52, 36, 18); sprite(cloud, 80, 60, 44, 22);
+            }
 
             // ---------- Tyre tracks ----------
             const TRACK_N = 160, TRACK_STEP = 0.25;
@@ -828,7 +1244,7 @@
                 const mp = mound.attributes.position;
                 for (let i = 0; i < mp.count; i++) {
                     const v = surf(mp.getX(i), mp.getY(i), mp.getZ(i));
-                    mp.setXYZ(i, v.x * 0.35, v.y * 0.35, v.z * 0.35);
+                    mp.setXYZ(i, v.x * (MAP === 'farm' ? 0.8 : 0.35), v.y * (MAP === 'farm' ? 0.8 : 0.35), v.z * (MAP === 'farm' ? 0.8 : 0.35));
                 }
                 mound.computeVertexNormals();
                 parts.push({ g: mound, c: (x, y) => leaf.clone().multiplyScalar(0.45 + 0.5 * y / SQUASH) });
@@ -841,11 +1257,12 @@
                 };
                 for (let i = 0; i < BUSH_SPIKES; i++) {
                     const [dx, dy, dz] = randDir();
-                    const p = surf(dx, dy, dz).multiplyScalar(0.3);
+                    const p = surf(dx, dy, dz).multiplyScalar(MAP === 'farm' ? 0.85 : 0.3);
                     dir.set(dx + (rnd() - 0.5) * 0.6, dy * 1.3 + 0.2 + (rnd() - 0.5) * 0.4, dz + (rnd() - 0.5) * 0.6).normalize();
                     q.setFromUnitVectors(UP, dir);
-                    const len = 0.5 + rnd() * 0.45;
-                    sc.set(0.012 + rnd() * 0.012, len, 0.012 + rnd() * 0.012);
+                    const len = MAP === 'farm' ? 0.18 + rnd() * 0.22 : 0.5 + rnd() * 0.45;
+                    const w = MAP === 'farm' ? 2.1 : 1;
+                    sc.set((0.012 + rnd() * 0.012) * w, len, (0.012 + rnd() * 0.012) * w);
                     m.compose(p, q, sc);
                     const shade = 0.6 + 0.5 * dy;
                     parts.push({ g: cone.clone().applyMatrix4(m), c: leaf.clone().lerp(leafLight, rnd()).multiplyScalar(shade) });
@@ -864,13 +1281,33 @@
             const bushGeos = Array.from({ length: BUSH_VARIANTS }, (_, v) => bushGeometry(201 + v));
 
             const pools = { rock: [], bush: [], log: [], bale: [] };
+            const flat = (c, r = 0.7, m = 0.1) => new THREE.MeshStandardMaterial({ color: lin(c), roughness: r, metalness: m });
+            let logLook = [barkMat, ringMat, ringMat], logShape = logGeo, decorate = () => { };
+            if (MAP === 'farm') { logShape = new THREE.BoxGeometry(1, 1.8, 1.8); logLook = strawSideMat; }   // Row of hay bales
+            if (MAP === 'street') {
+                const stripes = canvasTex(64, 8, d => { for (let i = 0; i < 512; i++) { const red = Math.floor((i % 64) / 8) % 2; d.set(red ? [200, 40, 30, 255] : [240, 240, 235, 255], i * 4); } });
+                logShape = new THREE.BoxGeometry(1, 1.6, 0.9); logLook = new THREE.MeshStandardMaterial({ map: stripes });   // Road barrier
+                rockGeos.forEach((g, i) => rockGeos[i] = new THREE.BoxGeometry(1.5, 1.3, 1.5));                     // Concrete block
+                rockMat.map = null; rockMat.color.copy(lin('#a9a9a4'));
+                baleGeo.computeBoundingBox();
+                const top = baleGeo.boundingBox.max.y, binMat = flat('#2f6b4f', 0.5, 0.4), bagMat = flat('#24262b', 0.35);
+                strawSideMat.map = strawTopMat.map = null;
+                strawSideMat.color.copy(binMat.color); strawTopMat.color.copy(binMat.color);                        // Trash bin
+                const bag = new THREE.SphereGeometry(0.6, 8, 6).translate(0, 0.45, 0);
+                bushGeos.forEach((g, i) => bushGeos[i] = bag); Object.assign(bushMat, { vertexColors: false }); bushMat.color.copy(bagMat.color);   // Trash bags
+                decorate = (m, kind) => {
+                    if (kind === 'bale') { const lid = new THREE.Mesh(new THREE.CylinderGeometry(1.12, 1.12, 0.09, 16), flat('#1d3f30')); lid.position.y = top; m.add(lid); }
+                    if (kind === 'bush') for (const [x, z] of [[-0.55, 0.2], [0.5, -0.25]]) { const b = new THREE.Mesh(bag, bushMat); b.position.set(x, -0.1, z); b.scale.setScalar(0.65); m.add(b); }
+                };
+            }
             function makeMesh(kind) {
                 let m;
                 if (kind === 'rock') m = new THREE.Mesh(rockGeos[0], rockMat);
-                if (kind === 'log') m = new THREE.Mesh(logGeo, [barkMat, ringMat, ringMat]);
+                if (kind === 'log') m = new THREE.Mesh(logShape, logLook);
                 if (kind === 'bale') m = new THREE.Mesh(baleGeo, [strawSideMat, strawTopMat, strawTopMat]);
                 if (kind === 'bush') m = new THREE.Mesh(bushGeos[0], bushMat);
-                m.castShadow = m.receiveShadow = true;
+                decorate(m, kind);
+                m.traverse(o => o.castShadow = o.receiveShadow = true);
                 scene.add(m);
                 return m;
             }
@@ -1321,7 +1758,7 @@
                         c.vx -= c.tilt * TILT_DRIFT * dt;             // Tilt induces lateral drift
                         c.v -= TURN_COST * Math.abs(c.vx) * dt;
                     }
-                    c.v = Math.max(-3, c.v + (G_ALONG - DRAG * c.v * Math.abs(c.v)) * dt);   // Allow slight backward bounce from obstacles
+                    c.v = Math.max(-3, c.v + (G_ALONG - DRAG_NOW * c.v * Math.abs(c.v)) * dt);   // Allow slight backward bounce from obstacles
                     if (cheeseHeight() < 0.5 && inBush(c.x, c.s)) c.v = Math.max(Math.min(c.v, 0), c.v - BUSH_DRAG * dt);
                 }
                 c.s += c.v * dt;
@@ -1641,7 +2078,7 @@
                 sun.position.set(camX - 6, 16, -10);
 
                 const d = Math.floor(maxDist);
-                if (d !== shownDist) { shownDist = d; $('hud').textContent = `${d} m`; }
+                if (d !== shownDist) { shownDist = d; $('hud').textContent = `${d} m`; payStars(d); }
 
                 renderer.render(scene, camera);
             }
@@ -1664,8 +2101,9 @@
 
             // ---------- Start & result ----------
             function reset() {
+                if (dirty) { location.reload(); return; }
                 Object.assign(cheese, { s: 0, x: 0, y: ground(0, 0) + CHEESE_R, v: 0, vx: 0, vy: 0, rot: 0, tilt: 0, tiltV: 0, grounded: true, held: null, part: 0 });
-                S0 = 0; maxDist = 0; runTime = 0; peakSpeed = 0; camX = 0; zoom = 0; trail.length = 0; trailK = 0; overT = 0; acc = 0; shownDist = -1;
+                S0 = 0; maxDist = 0; runTime = 0; peakSpeed = 0; camX = 0; zoom = 0; trail.length = 0; trailK = 0; overT = 0; acc = 0; shownDist = -1; paid = 0; $('notice').classList.remove('pop');
                 endJoy();
                 activeN = CH_START;
                 chasers.forEach((c, i) => {
@@ -1682,7 +2120,8 @@
             // ---------- Language ----------
             const TEXT = {
                 tr: {
-                    title: 'Kaçak Tekerlek', about: 'Oyun hakkında', distance: 'Kaçtığınız mesafe', chasers: 'Takipçi', speed: 'En yüksek hız', time: 'Süre',
+                    title: 'Kaçak Tekerlek', about: 'Oyun hakkında', market: 'Market', reward: (m, n) => `${m} m! +${n} ★ kazandın`, mapT: 'Harita', skinT: 'Tekerlek skini', boostT: 'Güçlendirme', use: 'Kullan', used: 'Seçili', poor: 'Yeterli yıldız yok.', earned: n => `Bu turda +${n} ★`, level: 'Seviye', speedU: 'hız', passed: 'Geçildi',
+                    names: { dirt: 'Toprak yol', street: 'Sokak', farm: 'Çiftlik', std: 'Standart', red: 'Kırmızı', blue: 'Mavi', green: 'Yeşil', gold: 'Altın' }, distance: 'Kaçtığınız mesafe', chasers: 'Takipçi', speed: 'En yüksek hız', time: 'Süre',
                     retry: 'Tekrar oyna', share: 'Skoru paylaş', caught: 'Yakalandınız', record: 'Yeni rekor', best: 'En iyi',
                     toBest: 'Rekorunuza doğru', milestone: 'Sonraki takipçi eşiği', copied: 'Skor panoya kopyalandı.', saved: 'Görsel kaydedildi.', failed: 'Şu anda paylaşılamıyor.',
                     shareMsg: d => `Tekerleğim ${d} m kaçtı!`, ok: 'Anladım',
@@ -1691,7 +2130,8 @@
                     tipTitle: 'İpuçları', tipText: 'Kayalara, kütüklere veya samana çarpmak tekerleğin sekmesine ve yavaşlamasına neden olur, ancak aynı zamanda takipçilerin tökezleyip düşmesine de yol açabilir. Çalılar hem tekerleği hem de takipçileri yavaşlatır. Tekerlek yüksekteyken yakalanamaz. Sadece ivme, takipçilerden kurtulmak için yeterli değildir, bu nedenle engellerden iyi yararlanın.'
                 },
                 en: {
-                    title: 'Runaway Wheel', about: 'About the game', distance: 'Distance escaped', chasers: 'Chasers', speed: 'Top speed', time: 'Run time',
+                    title: 'Runaway Wheel', about: 'About the game', market: 'Market', reward: (m, n) => `${m} m! You earned +${n} ★`, mapT: 'Map', skinT: 'Wheel skin', boostT: 'Power-up', use: 'Use', used: 'Selected', poor: 'Not enough stars.', earned: n => `+${n} ★ this run`, level: 'Level', speedU: 'speed', passed: 'Passed',
+                    names: { dirt: 'Dirt road', street: 'Street', farm: 'Farm', std: 'Standard', red: 'Red', blue: 'Blue', green: 'Green', gold: 'Gold' }, distance: 'Distance escaped', chasers: 'Chasers', speed: 'Top speed', time: 'Run time',
                     retry: 'Play again', share: 'Share score', caught: 'Caught', record: 'New record', best: 'Best',
                     toBest: 'Progress to best', milestone: 'Next chaser milestone', copied: 'Score copied to clipboard.', saved: 'Snapshot saved.', failed: 'Could not share right now.',
                     shareMsg: d => `My wheel escaped ${d} m!`, ok: 'Got it',
@@ -1706,7 +2146,8 @@
             let lastResult = null;
             function renderResult() {
                 if (!lastResult) return;
-                const { d, best, prev, isNew, shown } = lastResult;
+                const { d, best, prev, isNew, shown, gain } = lastResult;
+                $('earned').textContent = T('earned')(gain);
                 $('dist').innerHTML = `${shown}<span class="unit">m</span>`;
                 $('result-badge').textContent = T(isNew ? 'record' : 'caught');
                 $('result-badge').classList.toggle('is-record', isNew);
@@ -1726,6 +2167,7 @@
                 document.querySelectorAll('[data-i18n]').forEach(e => e.textContent = T(e.dataset.i18n));
                 document.querySelectorAll('[data-lang]').forEach(b => b.setAttribute('aria-pressed', b.dataset.lang === l));
                 $('help').setAttribute('aria-label', T('howTitle'));
+                renderMarket();
                 renderResult();
             }
             function openHelp() {
@@ -1737,6 +2179,65 @@
             document.querySelectorAll('[data-lang]').forEach(b => b.addEventListener('click', () => { setLang(b.dataset.lang); b.blur(); }));
             $('help').addEventListener('click', () => { $('help').blur(); openHelp(); });
             $('howto-close').addEventListener('click', () => $('howto').close());
+
+            // ---------- Stars during the run ----------
+            // Stars are paid as soon as each 250 m is passed
+            function payStars(d) {
+                const due = Math.floor(d / 250) * 10;
+                if (due <= paid) return;
+                const add = due - paid;
+                paid = due;
+                save.stars += add;
+                persist();
+                document.querySelectorAll('[data-stars]').forEach(e => e.textContent = save.stars);
+                $('notice').textContent = T('reward')(Math.floor(d / 250) * 250, add);
+                for (const el of [$('notice'), document.querySelector('.stars')]) { el.classList.remove('pop'); void el.offsetWidth; el.classList.add('pop'); }
+                clearTimeout(noticeTimer);
+                noticeTimer = setTimeout(() => $('notice').classList.remove('pop'), 2500);
+            }
+
+            // ---------- Market ----------
+            let dirty = false;   // Loadout changed: applied by reloading on the next run
+            const icon = inner => `<svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" aria-hidden="true">${inner}</svg>`;
+            const mapIcon = icon('<path d="M3 6l6-3 6 3 6-3v15l-6 3-6-3-6 3zM9 3v15M15 6v15"/>');
+            const wheelIcon = c => icon(`<circle cx="12" cy="12" r="9" stroke="#25190f" stroke-width="4"/><circle cx="12" cy="12" r="4" fill="${c}" stroke="${c}"/>`);
+            const boltIcon = icon('<path d="M13 2L4 14h6l-1 8 9-12h-6z" fill="currentColor"/>');
+            function item(iconHtml, label, key, price) {
+                const [type, id] = key.split(':');
+                const lvl = +id, on = type === 'boost' ? save.boost === lvl : save[type] === id;
+                const passed = type === 'boost' && lvl < save.boost;
+                const owned = save.own.includes(key);
+                const text = on ? T('used') : passed ? T('passed') : owned ? T('use') : price ? `★ ${price}` : T('use');
+                return `<div class="item">${iconHtml}<span>${label}</span><button type="button" data-key="${key}" data-price="${price}" ${on || passed ? 'disabled' : ''}>${text}</button></div>`;
+            }
+            function renderMarket() {
+                document.querySelectorAll('[data-stars]').forEach(e => e.textContent = save.stars);
+                const names = T('names');
+                $('shop').innerHTML = `<h3>${mapIcon}${T('mapT')}</h3>`
+                    + ['dirt', 'street', 'farm'].map(m => item(mapIcon, names[m], 'map:' + m, m === 'dirt' ? 0 : 500)).join('')
+                    + `<h3>${wheelIcon('#c9ced3')}${T('skinT')}</h3>`
+                    + Object.keys(SKINS).map(k => item(wheelIcon(SKINS[k] || '#c9ced3'), names[k], 'skin:' + k, k === 'std' ? 0 : 200)).join('')
+                    + `<h3>${boltIcon}${T('boostT')}</h3>`
+                    + BOOSTS.slice(1).map(([b, price], i) => item(i === 4 ? '<span class="fire" style="flex:none">🔥</span>' : boltIcon,
+                        `${T('level')} ${i + 1}: +${b.toFixed(1)} ${T('speedU')}`, 'boost:' + (i + 1), price)).join('');
+            }
+            $('shop').addEventListener('click', e => {
+                const b = e.target.closest('button[data-key]');
+                if (!b) return;
+                const key = b.dataset.key, [type, id] = key.split(':'), price = +b.dataset.price;
+                if (price && !save.own.includes(key)) {
+                    if (save.stars < price) { $('market-note').textContent = T('poor'); return; }
+                    save.stars -= price;
+                    save.own.push(key);
+                }
+                save[type] = type === 'boost' ? +id : id;
+                dirty = true;
+                $('market-note').textContent = '';
+                persist();
+                renderMarket();
+            });
+            $('market-open').addEventListener('click', () => { renderMarket(); $('market').showModal(); });
+            $('market-close').addEventListener('click', () => $('market').close());
 
             // Counts quickly up to the last 5 metres, then ticks one by one, slowing to a stop
             function countUp(res) {
@@ -1791,7 +2292,10 @@
                 const prev = readBest();
                 const isNew = d > prev;
                 if (isNew) writeBest(d);
-                lastResult = { d, prev, isNew, best: isNew ? d : prev, shown: 0 };
+                payStars(d);
+                const gain = paid;
+                renderMarket();
+                lastResult = { gain, d, prev, isNew, best: isNew ? d : prev, shown: 0 };
                 $('stat-chasers').textContent = String(activeN);
                 $('stat-speed').textContent = `${peakSpeed.toFixed(1)} m/s`;
                 $('stat-time').textContent = formatTime(runTime);
@@ -1908,8 +2412,8 @@
             cv.addEventListener('pointercancel', endDrag);
 
             document.addEventListener('keydown', e => {
-                if ($('howto').open) return;
-                if (game === 'over' && !e.target.closest?.('[data-lang], summary, #share') && (e.key === 'Enter' || e.key === ' ')) {
+                if ($('howto').open || $('market').open) return;
+                if (game === 'over' && !e.target.closest?.('[data-lang], summary, #share, #market-open') && (e.key === 'Enter' || e.key === ' ')) {
                     e.preventDefault();
                     reset();
                     return;
